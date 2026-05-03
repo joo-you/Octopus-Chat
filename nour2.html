@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نورهان 💖</title>
+  <title>نورهان</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -291,10 +291,10 @@
 <div class="screen" id="mainPage">
   <div class="glass" id="mainCard">
 
-    <div class="tag">✨ عالم نورهان السحري ✨</div>
+    <div class="tag">✨ عالم نونتي السحري ✨</div>
 
     <h1>
-      يا <span class="gradient">نورهان</span><br>
+      يا <span class="gradient">نونتي</span><br>
       انتي الحكاية اللي عمري ما همل منها
     </h1>
 
@@ -324,7 +324,12 @@ function checkName(){
   const name = document.getElementById('nameInput').value.trim();
   const error = document.getElementById('error');
 
-  if(name === 'نورهان'){
+ if(name === 'نونتي'){
+
+    const music = document.getElementById('bgMusic');
+
+    music.play();
+
 
     document.getElementById('loginPage').style.opacity = '0';
     document.getElementById('loginPage').style.pointerEvents = 'none';
@@ -334,7 +339,7 @@ function checkName(){
     },600)
 
   }else{
-    error.innerHTML = '❌ الاسم غلط... السر مع نورهان بس';
+    error.innerHTML = '❌ عيب كدة... السر مع نورهان بس';
   }
 }
 
@@ -347,10 +352,10 @@ window.addEventListener('keydown',(e)=>{
 
 // TYPING EFFECT
 const text = [
-'وجودك بيخليني مبسوط بدون سبب...',
+'وجودك بيخليني مبسوط من غير سبب...',
 'كل تفاصيلك مختلفة بطريقة تخطف القلب...',
 'نورهان مش اسم... دي حالة حب كاملة...',
-'أنتِ أجمل حاجة حصلت في عالمي...'
+'أنتِ أجمل حاجة حصلت في حياتي...'
 ];
 
 const typing = document.getElementById('typing');
@@ -527,6 +532,9 @@ window.addEventListener('resize',()=>{
 })
 
 </script>
+<audio id="bgMusic" loop>
+  <source src="amry-ebtada.mp3" type="audio/mpeg">
+</audio>
 
 </body>
 </html>
