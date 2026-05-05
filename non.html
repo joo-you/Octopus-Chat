@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>نونتي ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow:hidden;
+}
+
+/* LOGIN */
+#login{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle,#111,#000);
+    z-index:10;
+}
+
+.login-box{
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    text-align:center;
+}
+
+input,button{
+    margin-top:15px;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+}
+
+button{background:#ff2e63;color:white;cursor:pointer}
+
+/* APP */
+#app{
+    display:none;
+    width:100vw;
+    height:100vh;
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:220px;
+    background:#111;
+    padding:10px;
+}
+
+.thumb{
+    background:#222;
+    margin:8px 0;
+    padding:10px;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:12px;
+}
+.thumb.active{background:#ff2e63}
+
+/* STAGE */
+.stage{
+    flex:1;
+    position:relative;
+}
+
+/* SLIDE */
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.7s;
+    text-align:center;
+    padding:20px;
+}
+
+.slide.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+h1{font-size:45px}
+p{margin-top:15px;max-width:600px;line-height:1.8;color:#ddd}
+
+/* THEMES */
+.s1{background:#0a0a0a}
+.s2{background:#1a1a1a}
+.s3{background:linear-gradient(135deg,#ff2e63,#ff7eb3)}
+.s4{background:#000}
+.s5{background:#111}
+.s6{background:#1a1a1a}
+
+/* 3D */
+#three{width:100%;height:100%}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h2>❤️ دخول خاص</h2>
+        <input type="password" id="pass" placeholder="كلمة السر">
+        <button onclick="login()">دخول</button>
+    </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+<div class="sidebar" id="sidebar"></div>
+
+<div class="stage">
+
+<div class="slide s1 active">
+<h1>نونتي ❤️</h1>
+<p>الكلام اللي جاي ده مش مجرد كلام… ده كل اللي جوايا ليكي 💖</p>
+</div>
+
+<div class="slide s2">
+<h1>من أول ما عرفتك</h1>
+<p>
+أنا حسيت إن في حاجة اتغيرت جوايا…  
+حاجة خلتني أبص للحياة بشكل مختلف  
+كأن الدنيا بقت أهدى… وأجمل… وأحلى  
+وكل ده كان بسببك ❤️
+</p>
+</div>
+
+<div class="slide s3">
+<h1>وجودك في حياتي</h1>
+<p>
+مش مجرد وجود وخلاص…  
+انتي بقيتي الأمان اللي برجعله  
+والراحة اللي بدور عليها  
+والسبب في كل ابتسامة بتيجي على وشي 💖
+</p>
+</div>
+
+<div class="slide s4">
+<div id="three"></div>
+</div>
+
+<div class="slide s5">
+<h1>بحبك ليه؟</h1>
+<p>
+بحبك علشان طريقتك…  
+علشان ضحكتك…  
+علشان اهتمامك…  
+علشان انتي ببساطة انتي ❤️  
+وكل حاجة فيكي ليها مكان جوا قلبي
+</p>
+</div>
+
+<div class="slide s6">
+<h1>وفي الآخر…</h1>
+<p>
+أنا مش محتاج أقول كلام كتير  
+بس محتاجك تعرفي حاجة واحدة بس…  
+إني بحبك بجد ❤️  
+وإنك أهم حاجة في حياتي 💖
+</p>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// LOGIN
+function login(){
+    if(document.getElementById("pass").value==="نونتي"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("app").style.display="flex";
+    }
+}
+
+// SLIDES
+let slides=document.querySelectorAll(".slide");
+let sidebar=document.getElementById("sidebar");
+let current=0;
+
+slides.forEach((s,i)=>{
+    let d=document.createElement("div");
+    d.className="thumb";
+    d.innerText="Slide "+(i+1);
+    d.onclick=()=>go(i);
+    sidebar.appendChild(d);
+});
+
+function go(i){
+    slides[current].classList.remove("active");
+    sidebar.children[current].classList.remove("active");
+
+    current=i;
+
+    slides[current].classList.add("active");
+    sidebar.children[current].classList.add("active");
+
+    if(i===3) start3D();
+}
+
+document.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight" && current<slides.length-1) go(current+1);
+    if(e.key==="ArrowLeft" && current>0) go(current-1);
+});
+
+// 3D
+let started=false;
+function start3D(){
+if(started) return;
+started=true;
+
+let scene=new THREE.Scene();
+let camera=new THREE.PerspectiveCamera(75,window.innerWidth/window.innerHeight,0.1,1000);
+let renderer=new THREE.WebGLRenderer({alpha:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+document.getElementById("three").appendChild(renderer.domElement);
+
+let geo=new THREE.TorusKnotGeometry(1,0.3,100,16);
+let mat=new THREE.MeshStandardMaterial({color:0xff2e63});
+let mesh=new THREE.Mesh(geo,mat);
+scene.add(mesh);
+
+let light=new THREE.PointLight(0xffffff,1);
+light.position.set(5,5,5);
+scene.add(light);
+
+camera.position.z=4;
+
+function animate(){
+requestAnimationFrame(animate);
+mesh.rotation.x+=0.01;
+mesh.rotation.y+=0.01;
+renderer.render(scene,camera);
+}
+animate();
+}
+</script>
+
+</body>
+</html>
